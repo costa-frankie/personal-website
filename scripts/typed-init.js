@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
         { text: 'tests',       cls: 'tag--technical' },
         { text: 'analyzes',    cls: 'tag--product' },
         { text: 'listens',     cls: 'tag--default' },
-        { text: 'wireframes',  cls: 'tag--design' },
     ];
     const tagClasses = ['tag--default', 'tag--design', 'tag--technical', 'tag--product'];
 
