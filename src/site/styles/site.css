@@ -346,6 +346,27 @@
     margin-top: 0;
 }
 
+/* eleventy-img wraps each image in <picture> (and markdown may wrap that in a
+   link), both inline by default, so make the wrappers blocks too.
+   The img needs a definite width: eleventy-img emits sizes="auto", and with
+   width: auto the browser falls back to a 300px slot, picks the smallest
+   srcset candidate and renders it tiny. width: 100% + object-fit: contain
+   fills the column while max-height caps tall images, which then sit
+   centered in their box without stretching. */
+.project-body picture,
+.project-body a:has(> picture, > img) {
+    display: block;
+}
+
+.project-body img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 0.5rem;
+}
+
 .project-body h2,
 .project-body h3 {
     font-family: var(--ff-mono);
