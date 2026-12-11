@@ -74,27 +74,27 @@
     </header>
     <div class="readable project-body">
         <h2>The problem</h2>
-<p>In an unfamiliar region, finding the ideal neighborhood to buy a home in can be hard. Real estate sites like Zillow present home buyers with a generic Walk Score that may or may not match what a household actually needs. The &quot;walkability&quot; of a neighborhood shouldn't be reduced to a generic number that applies to everyone. Every household has its own daily rituals, third places and leisure activities that each individual enjoys.</p>
-<p>In my household, we value proximity to the following:</p>
+<p>In an unfamiliar region, finding the ideal neighborhood to buy a home in can be hard. Real estate sites present home buyers with generic walkability scores that may or may not match what a household actually needs. The walkability of a neighborhood shouldn't be reduced to a generic number that applies to everyone. Every household has its own daily rituals, third places and leisure activities that each individual enjoys.</p>
+<p>In my household, we value proximity to the following amenities:</p>
 <ul>
-<li>independent grocery stores, bakeries, restaurants.</li>
+<li>independent grocery stores, bakeries, restaurants</li>
 <li>breweries, coffee roasters, records stores</li>
 <li>parks and pet stores</li>
 </ul>
 <p>The problem is finding the ideal neighborhood that meets all of our needs, using our own list of amenities instead of a one-size-fits-all approach.</p>
 <h2>The data</h2>
-<p>I started with the neighborhood associations from the Portland Metro region, including Clark County, WA. The amenity data came from a mix of sources including OpenStreetMap, geocoded personal spreadsheets, Clark GIS and Oregon Metro RLIS.</p>
+<p>I started with the neighborhood associations from the Portland Metro region, including Clark County, WA. The amenity data came from a mix of sources including OpenStreetMap, personal spreadsheets, Clark GIS and Oregon Metro RLIS.</p>
 <h2>The methodology</h2>
 <p>In ArcGIS Pro, I used geoprocessing tools to perform my analysis:</p>
 <ol>
-<li>I used the Buffer tool to add a quarter mile buffer around each neighborhood polygon. This ensures that amenities that are across the street or around the block from a neighborhood still count.</li>
+<li>I used the Buffer tool to add a 1/4 mile buffer around each neighborhood polygon. This ensured that amenities that are across the street or around the block from a neighborhood still count toward its amenity total.</li>
 <li>I normalized the data and divided each neighborhood's amenity count by its area in square miles, so that large neighborhoods wouldn't win based on their size alone.</li>
-<li>I used Calculate Composite Index to combine all the amenity categories into a single livability score. I gave amenities like grocery stores and parks more weight because we consider them more like daily essentials.</li>
-<li>I kept the top 42 neighborhoods and dissolved them into 6 distinct regions: Beaverton, Fifth Quadrant, Northeast, Southeast, Vancouver, and West Willamette.</li>
+<li>I used Calculate Composite Index to combine all the amenity categories into a custom weighted family livability score.</li>
+<li>I kept our top 42 neighborhoods and dissolved them into 6 distinct regions: Beaverton, Fifth Quadrant, Northeast, Southeast, Vancouver, and West Willamette.</li>
 </ol>
 <h2>The result</h2>
-<p>The final map layout shades the top 42 neighborhoods by their Livability score and labels each one with its rank. I also set out to turn this into a board game inspired by the classic game, Risk, hence the 6 regions and 42 territories.</p>
-<p>The darker neighborhoods have higher rankings while the lighter neighborhoods have lower rankings.</p>
+<p>The final map layout shades the top 42 neighborhoods by our custom family livability score and labels each one with its rank. I intend to turn this map design into a locally-themed board game inspired by the classic game of world domination, Risk, hence the 6 regions and 42 territories.</p>
+<p>The darker shaded neighborhoods have higher rankings while the lighter neighborhoods have lower rankings.</p>
 <p><a href="/assets/GISMapLayout.jpg"><picture><source type="image/webp" srcset="/img/b2qH9TgRV4-600.webp 600w, /img/b2qH9TgRV4-3300.webp 3300w" sizes="auto"><img loading="lazy" decoding="async" src="/img/b2qH9TgRV4-600.jpeg" alt="My final map layout of our top 42 neighborhoods in the Portland Metro region" width="3300" height="2550" srcset="/img/b2qH9TgRV4-600.jpeg 600w, /img/b2qH9TgRV4-3300.jpeg 3300w" sizes="auto"></picture></a></p>
 <p>Our top neighborhoods were Buckman (SE), Vernon(NE) and Hosford-Abernethy(SE).</p>
 <ul>
@@ -102,18 +102,17 @@
 <p><strong>Buckman</strong> sits south of E Burnside St., west of SE 28th St., north of SE Hawthorne Blvd. and east of the Willamette River. Some of our favorite spots here include Wayfinder Beer, Revolution Hall (for concerts and the rooftop bar), and Dos Hermanos Cafe.</p>
 </li>
 <li>
-<p><strong>Vernon</strong> is in the Northeast and is close to spots like the Tin Shed Garden Cafe, Pine State Biscuits and Great Notion Brewing.</p>
+<p><strong>Vernon</strong> is in the Northeast and is close to some great spots like the Tin Shed Garden Cafe, Pine State Biscuits and Great Notion Brewing.</p>
 </li>
 <li>
 <p><strong>Hosford-Abernethy</strong> is in the Southeast (directly south of the Buckman neighborhood) and extends south to SE Powell Blvd and east to 29th Avenue. You can find one of the best sandwiches in Portland at Baker's Mark on SE Division &amp; SE 12th Avenue. We also love Baerlic Brewery on SE Sherman St. This neighborhood also encompasses the OMSI (Oregon Museum of Science and Industry).</p>
 </li>
 </ul>
-<p>I was also pleasantly surprised to see two Vancouver neighborhoods, <strong>Arnada</strong> (#6) and <strong>Esther Short</strong> (#7), in our top 10. Arnada is north of downtown Vancouver and sits east of Main St. and west of Interstate 5. It features Bleu Door Bakery, Vice Beer - Uptown, and two record stores: 1709 Records and Everybody's Music.</p>
+<p>I was also pleasantly surprised to see two Vancouver neighborhoods, <strong>Arnada</strong> (#6) and <strong>Esther Short</strong> (#7), in our top 10. Arnada is north of downtown Vancouver and sits east of Main St. and west of Interstate 5. It features Bleu Door Bakery, Vice Beer - Uptown, and two record stores: 1709 Records and Everybody's Music. Esther Short includes downtown Vancouver &amp; the Waterfront. Amaro's Table on Main St. does great food and cocktails.  Brewed Cafe serves a delicious breakfast sandwich on a biscuit. Our dog likes harassing the squirrels at Esther Short park.</p>
+<p>This map shows the combined indices from each member of our household. Person 1 is blue, Person 2 is red and Dog 1 is yellow. I used &quot;Multiply&quot; for the layer blend so darker neighborhood regions are where the combined indices were highest.</p>
+<p><a href="/assets/CombinedIndexLayout.jpg"><picture><source type="image/webp" srcset="/img/sTEu2XBbbW-600.webp 600w, /img/sTEu2XBbbW-3300.webp 3300w" sizes="auto"><img loading="lazy" decoding="async" src="/img/sTEu2XBbbW-600.jpeg" alt="Combined index map" width="3300" height="2550" srcset="/img/sTEu2XBbbW-600.jpeg 600w, /img/sTEu2XBbbW-3300.jpeg 3300w" sizes="auto"></picture></a></p>
 <h2>Next steps</h2>
 <p>I'd eventually like to make this into a board game by modifying the layout slightly in order to get regions that connect similarly to the continental regions on a Risk game board. I'd also like to re-run the analysis with updated datasets, since some of the data for things like restaurants may have been outdated.</p>
-<h2>Alternate map</h2>
-<p>This map shows the combined indices from each member of our household. Person 1 is blue, Person 2 is red and Dog 1 is yellow. I used &quot;Multiply&quot; for the layer blend so darker neighborhood regions are where the combined indices were highest.
-<a href="/assets/CombinedIndexLayout.jpg"><picture><source type="image/webp" srcset="/img/sTEu2XBbbW-600.webp 600w, /img/sTEu2XBbbW-3300.webp 3300w" sizes="auto"><img loading="lazy" decoding="async" src="/img/sTEu2XBbbW-600.jpeg" alt="Combined index map" width="3300" height="2550" srcset="/img/sTEu2XBbbW-600.jpeg 600w, /img/sTEu2XBbbW-3300.jpeg 3300w" sizes="auto"></picture></a></p>
 
     </div>
 </article>
